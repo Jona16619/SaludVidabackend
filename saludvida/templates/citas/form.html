@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ view.object|default_if_none:"Nueva cita" }}</h3>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="{% url 'cita_list' %}">Volver</a>
+</form>
+{% endblock %}
